@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.2
+
+### New features
+
+- When more than one voice satellite hears the same wake word, the one that
+  heard you best answers and the others go back to listening, instead of
+  whichever was checked first.
+- Wake words are checked faster on slower machines: typically 0.8 seconds
+  instead of 1.3 on a Home Assistant Green. A satellite is far less likely
+  to give up waiting for the check and ignore a real wake word.
+
+### Bug fixes
+
+- "Okay Nabu" said as "NAH-boo" or "nuh-BOO", as many British, Australian
+  and New Zealand speakers say it, is no longer refused.
+- When a satellite stopped listening while its wake word was still being
+  checked, the next satellite's check could be slowed down and miss its
+  deadline.
+
 ## 0.2.1
 
 ### Bug fixes
