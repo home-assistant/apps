@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.5.0
+
+- Don't deassert DTR/RTS on the network device pty @TheJulianJES (#46)
+- Update OTBR stable to v2026.11.0 @agners (#45)
+  - Fix mDNS service resolution retries and subscribe to mDNS on the interface of the request
+  - REST API: Support Enhanced Route TLV in network diagnostics
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Replace universal-silabs-flasher with aiospinel @agners (#27)
+- Update OTBR beta to v2026.12.0 @[renovate[bot]](https://github.com/apps/renovate) (#43)
+  - Keep the Home Assistant vendor information and Border Agent service name after a factory reset, instead of advertising as "OpenThread BR (unspecified vendor)" until the app is restarted
+  - REST API: Support unicast IPv6 addresses as destination in network diagnostic, counter reset and energy scan tasks
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Update home-assistant/base-debian image to trixie-2026.11.1 @[renovate[bot]](https://github.com/apps/renovate) (#41)
+- Move the s6 user bundle to user-bundles.d @owine (#33)
+
 ## 3.4.0
 
 - Show timestamps in app logs by default
