@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.5.5
+
+Includes wyoming-piper 2.5.5 and piper-tts 1.9.0.
+
+## Voices
+
+- The Lithuanian voices `lt_LT-ingute-medium` and `lt_LT-reginute1-medium` work. They were in the voice list but failed to load, because they need piper-tts 1.9.0 (#19)
+- New voices: `af_ZA-google-medium`, `ar_JO-clartts-medium`, `gu_IN-google-medium`, `kn_IN-google-medium`, `si_LK-google-medium`, `ta_IN-google-medium` and `uk_UA-lada-medium`, plus updated files for 68 voices (#19)
+- Custom voices with more than one speaker, uploaded through the web interface or placed in a data directory, now list their speakers like catalog voices do (wyoming-piper 2.5.5)
+
+## Maintenance
+
+- Update the base image to `trixie-2026.11.1` and uv to 0.13.12 (#16, #17, #18)
+- Update the `home-assistant/workflows` actions to v0.1.2 (#15)
+
 ## 2.5.4
 
 First release from the standalone app repository. Includes wyoming-piper 2.5.3 and 2.5.4.
