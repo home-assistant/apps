@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.7.1
+
+- Update wyoming-faster-whisper from 3.10.0 to 3.10.1. That release fixes a startup error in its standalone Docker image; the app was not affected and works the same as 3.7.0
+
 ## 3.7.0
 
 - Update wyoming-faster-whisper from 3.9.1 to 3.10.0
