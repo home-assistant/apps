@@ -42,7 +42,7 @@ If you select "auto", the model will run **much** slower but will auto-detect th
 
 Whisper model that will be used for transcription. Choose `custom` to use the model name in `custom_model`, which may be a HuggingFace model ID like "Systran/faster-distil-whisper-small.en".
 
-The default model is "auto", which selects `tiny-int8` for ARM devices like the Raspberry Pi 4 and `base-int8` otherwise.
+The default model is "auto", which selects `tiny-int8` for ARM devices like the Raspberry Pi 4 and `base-int8` otherwise, for the languages that use Whisper (see [Recommendations](#recommendations) for the ones that use other models).
 Compressed models (`int8`) are slightly less accurate than their counterparts, but smaller and faster. [Distilled](https://github.com/huggingface/distil-whisper) models are not compressed, but are faster and smaller than their non-distilled counterparts.
 
 Available models:
@@ -97,13 +97,18 @@ Increasing the beam size will increase accuracy at the cost of performance.
 Description of audio that can help Whisper transcribe unusual words better.
 See [this discussion](https://github.com/openai/whisper/discussions/963) for an example.
 
+Only the Whisper backends (`faster-whisper` and `transformers`) use it. The
+parakeet, Canary, GigaAM, LT_ausys and SenseVoice models ignore it, so for a
+language that `stt_library` = "auto" sends to one of them, set `stt_library` to
+`faster-whisper` to keep using it.
+
 ### Option: `stt_library`
 
 Speech-to-text backend library to use:
 
 - `auto` - select the best backend based on language/hardware
 - `faster-whisper` - force [faster whisper][faster-whisper] backend
-- `sherpa` - force [sherpa onnx][sherpa-onnx] backend (parakeet model only)
+- `sherpa` - force [sherpa onnx][sherpa-onnx] backend (parakeet, or the Kroko streaming models with `sherpa_streaming`)
 - `transformers` - force [HuggingFace transformers][transformers] backend
 - `onnx-asr` - force [onnx asr][onnx-asr] backend
 - `funasr` - force [funasr][] backend
@@ -119,9 +124,12 @@ Task to perform with the model:
 
 ### Option: `sherpa_streaming`
 
-Use streaming model with `sherpa` backend.
+Use streaming models with the `sherpa` backend: they transcribe while you are
+still speaking, so the text is ready sooner after you stop.
 
-This overrides the default English model (parakeet) with a faster but less accurate streaming model (sherpa-onnx-streaming-zipformer-en-2023-06-26).
+With `stt_library` = "auto" this applies to English, German and Spanish, which
+switch from parakeet to the Kroko streaming model for their language. Other
+languages keep their usual model.
 
 ### Option: `vad_clip`
 
@@ -152,20 +160,35 @@ A few starting points by language and priority. With `stt_library` = "auto" the
 add-on selects a backend/model based on your `language` and hardware:
 
 - **English** (`en`) → the parakeet model via the sherpa backend.
-  `sherpa_streaming` swaps it for a faster streaming variant.
+  `sherpa_streaming` swaps it for a streaming Kroko model.
+- **German, Spanish, Hungarian, Italian, Dutch, Polish, Portuguese, Romanian**
+  (`de`, `es`, `hu`, `it`, `nl`, `pl`, `pt`, `ro`) → the multilingual parakeet v3
+  model via the sherpa backend. On short commands it was far more accurate than
+  the Whisper models it replaces (German: 5% of words wrong, against 22% for
+  `base-int8`) and much faster (about 0.5 s per command on a Raspberry Pi 5,
+  against 3.5 s for `tiny-int8`). With `sherpa_streaming`, German and Spanish use
+  their Kroko streaming models instead.
+- **Bulgarian, Slovak** (`bg`, `sk`) → the Canary model via the onnx-asr backend
+  on devices with at least 5 GB of memory (it uses about 1.8 GB), otherwise
+  parakeet v3.
 - **Chinese, Cantonese, Japanese, Korean** (`zh`, `yue`, `ja`, `ko`) → the
   SenseVoice model via the funasr backend. It is non-autoregressive and notably
   faster than Whisper while handling these languages well (locale codes like
   `zh-CN`/`zh-TW`/`zh-HK` are mapped automatically).
 - **Russian** (`ru`) → the GigaAM model via the onnx-asr backend.
+- **Lithuanian** (`lt`) → the LT_ausys model via the onnx-asr backend.
 - **Everything else** → faster-whisper.
+
+The models other than Whisper are larger downloads (about 650 MB for parakeet,
+1 GB for Canary) and do not use `initial_prompt`.
 
 Two tips for non-English use:
 
 - Set `language` to your explicit language code. Leaving it as "auto" works but is
   **much** slower, since the model has to detect the language on every request.
 - To get English text out of non-English speech, set `whisper_task` = "translate".
-  This applies to the Whisper backends (not parakeet/sherpa, SenseVoice, or GigaAM).
+  This applies to the Whisper backends (not parakeet/sherpa, Canary, SenseVoice,
+  GigaAM, or LT_ausys).
 
 - English
   - Balanced

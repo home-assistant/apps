@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.7.0
+
+- Update wyoming-faster-whisper from 3.9.1 to 3.10.0
+- German, Spanish, Hungarian, Italian, Dutch, Polish, Portuguese and Romanian now use the parakeet v3 model instead of Whisper when `model` and `stt_library` are left on `auto` (the defaults). It downloads about 650 MB the first time it is used
+- Bulgarian and Slovak use the Canary model when the system has at least 5 GB of memory (it uses about 1.8 GB and downloads about 1 GB), and parakeet v3 otherwise
+- On short voice commands in these ten languages, 6.5% of words came out wrong on average, against 27.9% for `base-int8` and 40.9% for `tiny-int8`, the Whisper models they replace. On a Raspberry Pi 5 a command took 0.4–0.7 s instead of 3.5 s
+- Lithuanian uses the LT_ausys model instead of Whisper. It is more accurate than even a Lithuanian fine-tune of Whisper, and about 19 times faster on a laptop CPU
+- These models ignore `initial_prompt` and `whisper_task: translate`. To keep using either with one of these languages, set `stt_library` to `faster-whisper`. If you chose a specific Whisper model in `model`, nothing changes
+- With `sherpa_streaming` turned on, German and Spanish use their streaming Kroko models, and Hungarian, Italian, Dutch, Polish, Portuguese and Romanian stay on Whisper
+- The parakeet models (`sherpa` library) no longer keep CPU cores busy after a transcript, which slowed down other work on the same machine. 3.6.1 fixed this for `onnx-asr` only
+- Speech recognition uses one thread per physical CPU core instead of always four, which is faster on machines with more than four cores. A Raspberry Pi still uses four
+- Backups no longer include downloaded sherpa models such as parakeet. They are downloaded again when needed
+- Update speech recognition components: wyoming 1.12.0, transformers 5.23.0, onnx-asr 0.12.0, sherpa-onnx 2.0.3, PyTorch 2.15.0, CTranslate2 4.9.1, FunASR 1.4.29. Starting with an already downloaded Whisper model is about 0.7 s faster
+- Update the Debian trixie base image
+
 ## 3.6.1
 
 - Update wyoming-faster-whisper from 3.9.0 to 3.9.1
