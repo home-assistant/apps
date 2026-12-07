@@ -1,4 +1,4 @@
-version: 3.7.1
+version: 3.8.0
 slug: whisper
 name: Whisper
 description: Speech-to-text with Whisper
@@ -10,6 +10,7 @@ init: false
 discovery:
 - wyoming
 backup_exclude:
+- blobs
 - models*
 - sherpa-onnx*
 map:

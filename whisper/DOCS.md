@@ -98,7 +98,7 @@ Description of audio that can help Whisper transcribe unusual words better.
 See [this discussion](https://github.com/openai/whisper/discussions/963) for an example.
 
 Only the Whisper backends (`faster-whisper` and `transformers`) use it. The
-parakeet, Canary, GigaAM, LT_ausys and SenseVoice models ignore it, so for a
+Fluid Speech Pro, parakeet, Canary, GigaAM, LT_ausys and SenseVoice models ignore it, so for a
 language that `stt_library` = "auto" sends to one of them, set `stt_library` to
 `faster-whisper` to keep using it.
 
@@ -108,7 +108,7 @@ Speech-to-text backend library to use:
 
 - `auto` - select the best backend based on language/hardware
 - `faster-whisper` - force [faster whisper][faster-whisper] backend
-- `sherpa` - force [sherpa onnx][sherpa-onnx] backend (parakeet, or the Kroko streaming models with `sherpa_streaming`)
+- `sherpa` - force [sherpa onnx][sherpa-onnx] backend (Fluid Speech Pro, or the Kroko streaming models with `sherpa_streaming`)
 - `transformers` - force [HuggingFace transformers][transformers] backend
 - `onnx-asr` - force [onnx asr][onnx-asr] backend
 - `funasr` - force [funasr][] backend
@@ -127,8 +127,9 @@ Task to perform with the model:
 Use streaming models with the `sherpa` backend: they transcribe while you are
 still speaking, so the text is ready sooner after you stop.
 
-With `stt_library` = "auto" this applies to English, German and Spanish, which
-switch from parakeet to the Kroko streaming model for their language. Other
+With `stt_library` = "auto" this applies to English, German, Spanish and French,
+which switch from Fluid Speech Pro to the Kroko streaming model for their
+language. Other
 languages keep their usual model.
 
 ### Option: `vad_clip`
@@ -159,18 +160,19 @@ After restoring a backup with a local custom Whisper model, manually copy your m
 A few starting points by language and priority. With `stt_library` = "auto" the
 add-on selects a backend/model based on your `language` and hardware:
 
-- **English** (`en`) → the parakeet model via the sherpa backend.
-  `sherpa_streaming` swaps it for a streaming Kroko model.
-- **German, Spanish, Hungarian, Italian, Dutch, Polish, Portuguese, Romanian**
-  (`de`, `es`, `hu`, `it`, `nl`, `pl`, `pt`, `ro`) → the multilingual parakeet v3
-  model via the sherpa backend. On short commands it was far more accurate than
-  the Whisper models it replaces (German: 5% of words wrong, against 22% for
-  `base-int8`) and much faster (about 0.5 s per command on a Raspberry Pi 5,
-  against 3.5 s for `tiny-int8`). With `sherpa_streaming`, German and Spanish use
-  their Kroko streaming models instead.
+- **English, German, Spanish, French, Hungarian, Italian, Dutch, Polish,
+  Portuguese, Romanian** (`en`, `de`, `es`, `fr`, `hu`, `it`, `nl`, `pl`, `pt`,
+  `ro`) → the multilingual [Fluid Speech Pro][fluid-speech-pro] model via the
+  sherpa backend, a fine-tune of parakeet v3. On short commands it got about half
+  as many words wrong as parakeet v3 in the languages other than English, and in
+  English it matched the previous model (parakeet v2) on clean audio and did
+  better with background noise. It runs at about the same speed (about 0.35 s per
+  command on a Raspberry Pi 5).
+  With `sherpa_streaming`, English, German, Spanish and French use their Kroko
+  streaming models instead.
 - **Bulgarian, Slovak** (`bg`, `sk`) → the Canary model via the onnx-asr backend
   on devices with at least 5 GB of memory (it uses about 1.8 GB), otherwise
-  parakeet v3.
+  Fluid Speech Pro.
 - **Chinese, Cantonese, Japanese, Korean** (`zh`, `yue`, `ja`, `ko`) → the
   SenseVoice model via the funasr backend. It is non-autoregressive and notably
   faster than Whisper while handling these languages well (locale codes like
@@ -179,7 +181,7 @@ add-on selects a backend/model based on your `language` and hardware:
 - **Lithuanian** (`lt`) → the LT_ausys model via the onnx-asr backend.
 - **Everything else** → faster-whisper.
 
-The models other than Whisper are larger downloads (about 650 MB for parakeet,
+The models other than Whisper are larger downloads (about 800 MB for Fluid Speech Pro,
 1 GB for Canary) and do not use `initial_prompt`.
 
 Two tips for non-English use:
@@ -187,7 +189,7 @@ Two tips for non-English use:
 - Set `language` to your explicit language code. Leaving it as "auto" works but is
   **much** slower, since the model has to detect the language on every request.
 - To get English text out of non-English speech, set `whisper_task` = "translate".
-  This applies to the Whisper backends (not parakeet/sherpa, Canary, SenseVoice,
+  This applies to the Whisper backends (not Fluid Speech Pro/sherpa, Canary, SenseVoice,
   GigaAM, or LT_ausys).
 
 - English
@@ -249,5 +251,6 @@ In case you've found an bug, please [open an issue on our GitHub][issue].
 [transformers]: https://huggingface.co/docs/transformers
 [faster-whisper]: https://github.com/SYSTRAN/faster-whisper
 [sherpa-onnx]: https://github.com/k2-fsa/sherpa-onnx
+[fluid-speech-pro]: https://huggingface.co/FluidVoice-Labs/fluid-speech-pro-onnx
 [onnx-asr]: https://github.com/istupakov/onnx-asr
 [funasr]: https://github.com/modelscope/FunASR

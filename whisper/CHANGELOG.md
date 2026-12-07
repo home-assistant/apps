@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.8.0
+
+- Update wyoming-faster-whisper from 3.10.1 to 3.11.1
+- English, German, Spanish, French, Hungarian, Italian, Dutch, Polish, Portuguese and Romanian now use the Fluid Speech Pro model when `model` and `stt_library` are left on `auto` (the defaults). It is a fine-tune of parakeet v3, and replaces parakeet v2 for English, parakeet v3 for the other languages, and Whisper for French. Bulgarian and Slovak use it instead of parakeet v3 on systems with less than 5 GB of memory
+- The first start after updating downloads it (about 800 MB). If `local_files_only` is turned on, turn it off for that first start
+- On short voice commands in 13 languages, it got about half as many words wrong as parakeet v3 (4.7% against 9.4%), and far fewer with loud background noise (12.2% against 27.0%). In English it matched parakeet v2 on clean recordings and did better with noise. On a Raspberry Pi 5 a command takes about the same time as before (about 0.35 s), with about the same memory
+- To keep the previous model, set `model` to `custom`, `custom_model` to `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8` (English) or `sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8`, and `custom_model_type` to `sherpa`
+- With `sherpa_streaming` turned on, French now uses its streaming Kroko model, like English, German and Spanish
+- Backups no longer include downloaded Whisper and other models. Since 3.7.0 they had been included by mistake; they are downloaded again when needed
+
 ## 3.7.1
 
 - Update wyoming-faster-whisper from 3.10.0 to 3.10.1. That release fixes a startup error in its standalone Docker image; the app was not affected and works the same as 3.7.0
