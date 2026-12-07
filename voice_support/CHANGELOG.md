@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0
+
+### New features
+
+- A **Voice Support** page in the sidebar, for finding out why a wake word
+  was refused or let through. Turn on **Keep wake word audio** and every wake
+  word a satellite asks the app to check is kept, so you can play it, see
+  what the app made of it, and tag whether the wake word was really there.
+  **Download** makes a zip to attach to an issue. The newest 500 are kept,
+  and they are not put in backups.
+
+### Bug fixes
+
+- A command that does not start with a spoken wake word, such as a follow-up
+  question or a Voice PE woken by its button, ends when you stop speaking
+  instead of after 15 seconds.
+- The app starts again on x86 processors older than x86-64-v2, such as a
+  Proxmox virtual machine with CPU type `kvm64`. A future version will need
+  x86-64-v2, and the log now says so; in a virtual machine, changing the CPU
+  type to `host` is enough.
+- A wake word whose checker fails to start is no longer offered to Home
+  Assistant. Before, every wake word for it was accepted without a check.
+- The app no longer sends telemetry to Microsoft from the speech model
+  library it uses.
+- The app reports its real version instead of 0.1.0.
+
 ## 0.2.2
 
 ### New features

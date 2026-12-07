@@ -1,5 +1,5 @@
 ---
-version: 0.2.2
+version: 0.3.0
 slug: voice_support
 name: Voice Support
 description: >-
@@ -25,6 +25,19 @@ ports:
   "10900/tcp": null
 ports_description:
   "10900/tcp": Wake word verification (HTTP and websocket)
+# The app's page, opened from the sidebar: Home Assistant logs the person in
+# and the app lets in nothing but its ingress proxy. It serves the page on
+# 8099, the port ingress uses unless told otherwise.
+ingress: true
+panel_icon: mdi:account-voice
+panel_title: Voice Support
+# Wake words kept for debugging are audio of the household, up to 500 of
+# them: they are not put in backups. Patterns are matched from the right of
+# each path, so the first skips the folder and the second each file in it;
+# the debug switch itself, wake_debug/settings.json, is still backed up.
+backup_exclude:
+  - wake_debug/recordings
+  - wake_debug/recordings/*
 # Each decode hands the decoder a window of audio as a file, because that is
 # what Kaldi reads. Without this it would be a write to the container's
 # overlay on every wake word a satellite hears; with it the file never
