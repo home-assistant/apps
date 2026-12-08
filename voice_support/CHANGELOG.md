@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3.1
+
+### New features
+
+- The log says when a wake word was let through without being checked:
+  `accepted without a check` when the app has no checker for it, and
+  `not checked` when the satellite sent no wake word audio. A false wake-up
+  that came through this way can now be told apart from one the app checked.
+  With **Keep wake word audio** on, the Voice Support page keeps the first
+  kind too.
+- The app is ready for satellites that name a wake word with more words
+  around it, such as the Linux Voice Assistant's `Internal - MWW - Okay Nabu`.
+  They are checked once Home Assistant sends such names to the app, which it
+  doesn't yet.
+
+### Bug fixes
+
+- Fewer false wake-ups from phrases that sound like "Okay Nabu", such as
+  "okay nebula". Since 0.2.2 the app could stop comparing a phrase with a
+  sound-alike before the sound-alike had won; it now always finishes. A check
+  takes a little longer: about 60 ms more on a Home Assistant Green.
+
 ## 0.3.0
 
 ### New features
