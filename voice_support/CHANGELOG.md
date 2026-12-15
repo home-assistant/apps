@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.4.0
+
+### New features
+
+- **Wake word sensitivity**, on a new **Settings** page in Voice Support:
+  **Fewer false wakes**, **Balanced** (the default) or **Fewer misses**, for
+  a home where satellites wake up when nobody called them, or don't answer
+  often enough. It moves only close calls. A recording's details say which
+  sensitivity it was checked at.
+- "Okay Nabu" is checked more closely. A wake word the first check refused
+  because it sounded more like "okay now" (or another near miss) now gets
+  the second opinion too, and the second opinion can now reject a wake word
+  the first check accepted when it is sure that was not it; the page says
+  **Second opinion rejected what Kaldi accepted**. Of 1,868 real wake words
+  recorded on Voice PEs, 91.9% are accepted instead of 87.7%. Of 4,732
+  stretches of speech, music and television, 8 are accepted instead of 39.
+- "Hey Jarvis" gets the same two checks. Of 120 Hey Jarvis recordings one
+  household sent us, 116 are now right instead of 109.
+- Wake word debugging, **Keep wake word audio** and the recordings it kept,
+  moved to their own **Debug** page.
+
+### Bug fixes
+
+- After a wake word the second opinion let through, speech-to-text no
+  longer starts inside the wake word and hears "Abu, turn on the light". It
+  starts no more than 0.3 s before the wake word was detected.
+
+### Other changes
+
+- The app is built on Home Assistant's base image `trixie-2026.11.1`.
+
 ## 0.3.1
 
 ### New features
