@@ -127,10 +127,12 @@ Task to perform with the model:
 Use streaming models with the `sherpa` backend: they transcribe while you are
 still speaking, so the text is ready sooner after you stop.
 
-With `stt_library` = "auto" this applies to English, German, Spanish and French,
-which switch from Fluid Speech Pro to the Kroko streaming model for their
-language. Other
-languages keep their usual model.
+This applies to English, German, Spanish and French, which switch from Fluid
+Speech Pro to the Kroko streaming model for their language. The other languages
+have no streaming model and keep their usual one: Fluid Speech Pro for
+Hungarian, Italian, Dutch, Polish, Portuguese and Romanian (and Bulgarian and
+Slovak when Canary does not fit in memory), whether `stt_library` is "auto" or
+"sherpa".
 
 ### Option: `vad_clip`
 
@@ -169,7 +171,7 @@ add-on selects a backend/model based on your `language` and hardware:
   better with background noise. It runs at about the same speed (about 0.35 s per
   command on a Raspberry Pi 5).
   With `sherpa_streaming`, English, German, Spanish and French use their Kroko
-  streaming models instead.
+  streaming models instead; the other languages here keep Fluid Speech Pro.
 - **Bulgarian, Slovak** (`bg`, `sk`) → the Canary model via the onnx-asr backend
   on devices with at least 5 GB of memory (it uses about 1.8 GB), otherwise
   Fluid Speech Pro.
