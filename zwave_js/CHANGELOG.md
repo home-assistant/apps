@@ -1,5 +1,69 @@
 # Changelog
 
+## 1.13.1
+
+### Z-Wave JS 15.34.0...15.34.2
+
+#### Features
+
+- Much faster startup in networks with many devices, especially with 100 or more
+
+#### Bugfixes
+
+- Fixed a regression that could make the network appear empty after restoring an NVM backup on controllers with SDK 7.23.1
+- Excluding a device no longer clears unrelated associations, including the lifeline, on some older multi channel devices
+- Long messages to devices using S2 security no longer fail when they are split into several parts
+- After a multicast command, the state of all devices in the group is verified. Previously only the first one was checked
+- Users and credentials that were deleted on a lock no longer show up, and empty slots are no longer treated as existing credentials
+- Fixed cached credentials being lost on locks that report credential slot 65535
+- Only offer S2 security classes that have a network key configured. SmartStart entries that need a missing key are now rejected with an error
+- Resetting a single meter now correctly sets its reading to 0
+- Ignore invalid notification values, which could show a wrong state for some misbehaving devices like the Zooz ZAC36
+- Timeouts for local and RF protection are now read and set correctly, including infinite timeouts
+- Resetting several configuration parameters at once now reports when the device rejects one of them
+- Automatic controller recovery stops when the driver is shut down
+- Fixed several minor memory leaks
+- Secrets in the serial port URL, like the encryption key of ESPHome connections, no longer end up in logs and error messages
+
+#### Config file changes
+
+- Add double tap support to GE 14318
+- Add more product IDs and update the parameters of the Simon S100 Rocker iO dimmer
+- Override supported User Code keys for the Kaadas ML2 lock
+- Correct the value size of parameter 2 of Neo NAS-WS01Z
+- Group the endpoints of Fibaro FGRGBW-442 as one main device
+
+### Z-Wave JS UI 11.27.3...11.29.0
+
+#### Features
+
+- Export floorplans to a file and import them again, even into a different network. The import suggests which device is which and lets you correct the matches
+- The floorplan can list the devices that need attention, with the reasons. Turn on the "Mesh health" layer to see it
+- One entry in the gateway value settings can now cover several device types
+
+#### Bugfixes
+
+- When you scan the SmartStart code of a Long Range device in the inclusion dialog, you can now choose between Z-Wave and Z-Wave Long Range. Previously the device was added as inactive and never joined
+- Devices no longer disappear from the list after saving settings
+- Devices whose name has no visible characters now show their node ID
+- Refreshed neighbors now show up in all open browser windows
+- Opening a device's details no longer shows unnecessary notifications about refreshing neighbors
+- The access control tab shows how many users the device supports
+- Return to the login page when the session has expired
+- Less work during startup in large networks
+- Scheduled jobs and update checks no longer keep running in the background after a restart
+- Avoid misleading errors in the log while the controller restarts
+- Debug packages and Zniffer captures now use file names that work on Windows
+- The encryption key of ESPHome connections is no longer logged
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.29.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.29.0)
+- [Z-Wave JS UI 11.28.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.28.1)
+- [Z-Wave JS UI 11.28.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.28.0)
+- [Z-Wave JS 15.34.2](https://github.com/zwave-js/zwave-js/releases/tag/v15.34.2)
+- [Z-Wave JS 15.34.1](https://github.com/zwave-js/zwave-js/releases/tag/v15.34.1)
+
 ## 1.13.0
 
 ### Z-Wave JS 15.34.0 / Z-Wave JS Server 3.13.0
